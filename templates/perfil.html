@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ usuario[1] }} - Perfil GameStack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo-perfil.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo-geral.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo_com_fundo.svg') }}" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-xl fixed-top cor" data-bs-theme="dark">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <a class="navbar-brand" href="/">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" class="img-fluid" alt="logo do portfólio">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="dropdown ms-3 d-lg-none">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+          <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Perfil" width="40" height="40" class="rounded-circle imagem-perfil">
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+          <li><a class="dropdown-item" href="/login">Sair</a></li>
+        </ul>
+      </div>
+      <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item item_menu"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item item_menu"><a class="nav-link" href="/busca_perfil/1">Perfis</a></li>
+          <li class="nav-item item_menu"><a class="nav-link" href="/busca_pjt/1">Projetos</a></li>
+          <li class="nav-item item_menu"><a class="nav-link" href="/contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="dropdown ms-3 d-none d-lg-flex">
+        <a class="nav-link dropdown-toggle " href="#" role="button" data-bs-toggle="dropdown">
+          <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="rounded-circle imagem-perfil">
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+          <li><a class="dropdown-item" href="/deslogar">Sair</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<section class="container-fluid container-perfil inicio">
+  <div class="row">
+
+    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 fundo-inform p-5">
+      <div>
+        <div class="foto-perfil">
+            <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" class="card-img-top">
+        </div>
+
+        <div class="titulo-aba">
+          <h2 class="titulo">{{ usuario[1] }}</h2>
+          <a href="{{ url_for('usuario.editar_usuario', id_usuario=id_usuario) }}" class="btn btn-primary">
+            <i class="bi bi-pencil-square"></i>
+          </a>
+
+        </div>
+
+        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmarExclusao">
+          <i class="bi bi-trash3-fill"></i> Excluir Conta
+        </button>
+
+          <div class="modal fade" id="confirmarExclusao" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                  <div class="modal-header">
+                    <h5 class="modal-title text-danger">Excluir conta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                  </div>
+
+                  <div class="modal-body">
+                    Tem certeza que deseja <strong>excluir sua conta permanentemente</strong>?
+                    <br>Esta ação <span class="text-danger fw-bold">não pode ser desfeita</span>.
+                  </div>
+
+                  <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <a href="{{ url_for('usuario.excluir_conta') }}" class="btn btn-danger">Sim, excluir definitivamente</a>
+                  </div>
+
+                </div>
+              </div>
+          </div>
+
+        <hr>
+        <h4>Biografia</h4>
+        <p>{{ usuario[5] or 'Nenhuma biografia informada.' }}</p>
+
+        <hr>
+        <h4>Formações</h4>
+        <ul>
+          {% for f in [usuario[17], usuario[18], usuario[19], usuario[20]] %}
+            {% if f %}
+              <li>{{ f }}</li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+
+        <hr>
+        <h4>Tags</h4>
+        <div class="container-tags">
+          <div class="row">
+            {% for tag in [usuario[13], usuario[14], usuario[15], usuario[16]] %}
+              {% if tag %}
+              <div class="col-12">
+                <div class="tag">{{ tag }}</div>
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+
+        <hr>
+        <h4>Redes sociais</h4>
+        <div class="sociais-icones">
+          {% if usuario[10] %}<a href="{{ usuario[10] }}" target="_blank"><i class="bi bi-linkedin"></i></a>{% endif %}
+          {% if usuario[10] %}<a href="{{ usuario[12] }}" target="_blank"><i class="bi bi-github"></i></a>{% endif %}
+          {% if usuario[11] %}<a href="{{ usuario[11] }}" target="_blank"><i class="bi bi-instagram"></i></a>{% endif %}
+          {% if usuario[12] %}<a href="https://wa.me/{{ usuario[21] }}" target="_blank"><i class="bi bi-whatsapp"></i></a>{% endif %}          {% if usuario[2] %}<a href="mailto:{{ usuario[2] }}"><i class="bi bi-envelope"></i></a>{% endif %}
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 fundo-projeto p-5">
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="alert alert-success alert-dismissible fade show mt-3 mx-3" role="alert">
+                {{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+      <div class="row">
+        <div class="d-flex titulo-aba text-start">
+          <h2 class="card-title cor-titulo">Projetos</h2>
+          <a href="/adicionar_projeto" class="btn btn-primary"><i class="bi bi-plus-lg"></i></a>
+        </div>
+      </div>
+
+      <div class="row d-flex align-items-center">
+          {% if projetos %}
+            {% for p in projetos %}
+              <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12 mb-4 d-flex">
+                <div class="card h-100">
+                  <a href="{{ url_for('projetos.visualizar_projeto', id_projeto=p[0]) }}">
+                    <img src="{{ url_for('projetos.imagem_projeto', id_projeto=p[0], numero=0) }}" class="card-img-top" alt="Capa do Projeto">
+                  </a>
+                  <div class="card-body">
+                    <div class="titu-icones">
+                      <h5 class="card-title">{{ p[1] }}</h5>
+                      <a href="{{ url_for('projetos.editar_projeto', id_projeto=p[0]) }}" class="btn btn-outline-primary">
+                         <i class="bi bi-pencil-square"></i>
+                      </a>
+
+                      <a href="{{ url_for('projetos.excluir_projeto', id_projeto=p[0]) }}" class="btn btn-outline-primary">
+                          <i class="bi bi-trash3-fill"></i>
+                      </a>
+                    </div>
+                    <p class="card-text">{{ p[3] }}</p>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-center mt-5">Você ainda não adicionou nenhum projeto.</p>
+          {% endif %}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="rodape modo-flex flex-column">
+  <div class="row container-fluid mt-5 mb-1">
+    <div class="col-md-4 modo-flex flex-column">
+      <div>
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo Streamis Net" width="200px">
+      </div>
+    </div>
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Navegação</h4>
+      <ul class="navegacao-rodape">
+        <li><a href="/">Início</a></li>
+        <li><a href="/busca_perfil/1">Perfis</a></li>
+        <li><a href="/busca_pjt/1">Projetos</a></li>
+        <li><a href="/contato">Contato</a></li>
+        <li><a href="/perfil">Meu perfil</a></li>
+      </ul>
+    </div>
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Contato</h4>
+      <p class="mb-1"><i class="bi bi-telephone-fill"></i> (18) 99621-2232</p>
+      <p><i class="bi bi-envelope-fill"></i> gamestack@gmail.com</p>
+    </div>
+  </div>
+  <div class="fim-rodape row container-fluid text-center">
+    <p class="mt-4">© 2025 GameStack – Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

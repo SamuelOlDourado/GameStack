@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar GameStack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo_registrar.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo-geral.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/logo_com_fundo.svg') }}" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="text-center py-3 ">
+    <a href="/"><img src="{{ url_for('static', filename='/img/logo.svg') }}" class="img-fluid" alt="logo do portfólio">
+</a>
+</header>
+
+<main class="container my-5">
+    <h2 class="text-center mb-4">Criar conta</h2>
+
+    <div class="card shadow p-4 rounded-4">
+        <h3 class="text-center mb-4">Informe seus dados</h3>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="alert alert-danger alert-dismissible fade show mt-3 mx-3" role="alert">
+                {{ msg }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="/registrar" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" class="form-control" name="nome" placeholder="Nome" required>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-file-person"></i></span>
+                        <input type="number" class="form-control" name="cpf" placeholder="CPF">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" class="form-control" name="email" placeholder="E-mail" required>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                        <input type="number" class="form-control" name="telefone" placeholder="Telefone">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                        <input type="date" class="form-control" name="datanas" required>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-gender-male"></i></span>
+                        <select class="form-select" name="genero" required>
+                            <option value="" disabled selected>Gênero</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="nao-informar">Prefiro não informar</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control" name="senha" placeholder="Senha" required>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" class="form-control" name="rep_senha" placeholder="Repita a senha">
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary px-5 py-2 btn-lg">Cadastrar</button>
+            </div>
+
+            <p class="text-center mt-4">
+                Já possui uma conta?
+                <a href="/login" class="fw-bold text-decoration-none">Entrar</a>
+            </p>
+        </form>
+    </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

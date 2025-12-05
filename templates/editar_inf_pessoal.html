@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo_inf_pessoal.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo-geral.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/logo_com_fundo.svg') }}" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-xl fixed-top cor" data-bs-theme="dark">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='/img/logo.svg') }}" class="img-fluid" alt="logo do portfólio">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="dropdown ms-3 d-lg-none">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="{{ url_for('static', filename='img/perfil-cabecalho.svg') }}" alt="Perfil" width="40" height="40">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="/login">Sair</a></li>
+                </ul>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item item_menu"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="busca_perfil.html/1">Perfis</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="busca_pjt.html/1">Projetos</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="contato.html">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="dropdown ms-3 d-none d-lg-flex">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="rounded-circle">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="/deslogar">Sair</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<main class="mt-5 bg-light inicio">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold text-dark">Editar seus dados</h2>
+        <hr>
+        <form action="{{ url_for('usuario.editar_usuario', id_usuario=usuario[0]) }}" method="post" enctype="multipart/form-data">
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-12 col-md-6">
+
+            <div class="mb-3">
+                <label for="foto" class="form-label fw-semibold">Foto de Perfil</label>
+                <input type="file" class="form-control" id="foto" name="foto">
+                <small class="text-muted">Deixe em branco se não quiser alterar a foto.</small>
+            </div>
+
+            <div class="mb-3">
+                <label for="nome" class="form-label fw-semibold mb-0">Nome</label>
+                <input type="text" class="form-control" id="nome" name="nome" placeholder="Nome*" value="{{ usuario[1] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="telefone" class="form-label fw-semibold mb-0">Telefone/celular</label>
+                <input type="text" class="form-control" id="telefone" name="telefone" placeholder="Telefone*" value="{{ usuario[7] }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="genero" class="form-label fw-semibold mb-0">Gênero</label>
+                <select id="genero" name="genero" class="form-select" required>
+                    <option value="masculino" {% if usuario[9] == 'masculino' %}selected{% endif %}>Masculino</option>
+                    <option value="feminino" {% if usuario[9] == 'feminino' %}selected{% endif %}>Feminino</option>
+                    <option value="nao-informar" {% if usuario[9] == 'nao-informar' %}selected{% endif %}>Prefiro não informar</option>
+                    <option value="outro" {% if usuario[9] == 'outro' %}selected{% endif %}>Outro</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-6">
+            <label for="biografia" class="form-label fw-semibold mb-0">Biografia</label>
+            <textarea class="form-control" id="biografia" name="biografia" rows="12" placeholder="Biografia">{{ usuario[5] or '' }}</textarea>
+        </div>
+
+    </div>
+    <hr>
+    <div class="mb-4">
+        <label class="form-label fw-semibold mb-2">Formações</label>
+
+        <input type="text" class="form-control mb-3" name="formacao1"
+               placeholder="Formação 1*" value="{{ usuario[17] or '' }}">
+
+        <input type="text" class="form-control mb-3" name="formacao2"
+               placeholder="Formação 2*" value="{{ usuario[18] or '' }}">
+
+        <input type="text" class="form-control mb-3" name="formacao3"
+               placeholder="Formação 3*" value="{{ usuario[19] or '' }}">
+
+        <input type="text" class="form-control" name="formacao4"
+               placeholder="Formação 4*" value="{{ usuario[20] or '' }}">
+    </div>
+    <hr>
+    <div class="mb-4">
+        <label class="form-label fw-semibold mb-2">Contato</label>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-linkedin"></i></span>
+            <input type="text" class="form-control" name="linkedin" placeholder="Linkedin" value="{{ usuario[10] or '' }}">
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-github"></i></span>
+            <input type="text" class="form-control" name="github" placeholder="GitHub" value="{{ usuario[12] or '' }}">
+        </div>
+
+        <small class="text-muted">(Coloque o número no formato DDI + DDD + número, sem espaços)</small>
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-whatsapp"></i></span>
+            <input type="text" class="form-control" name="whatsapp" placeholder="Whatsapp" value="{{ usuario[21] or '' }}">
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-instagram"></i></span>
+            <input type="text" class="form-control" name="instagram" placeholder="Instagram" value="{{ usuario[11] or '' }}">
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="text" class="form-control" name="email" placeholder="E-mail" value="{{ usuario[2] or '' }}">
+        </div>
+    </div>
+    <hr>
+    <div class="mb-4">
+        <label class="form-label fw-semibold mb-2">Tags</label>
+        <input type="text" class="form-control mb-3" name="tag1" placeholder="1º tag" value="{{ usuario[13] or '' }}">
+        <input type="text" class="form-control mb-3" name="tag2" placeholder="2º tag" value="{{ usuario[14] or '' }}">
+        <input type="text" class="form-control mb-3" name="tag3" placeholder="3º tag" value="{{ usuario[15] or '' }}">
+        <input type="text" class="form-control" name="tag4" placeholder="4º tag" value="{{ usuario[16] or '' }}">
+    </div>
+
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary px-5 py-2 rounded-4 btn-lg mb-5 mt-3 cor-botao">
+            Atualizar
+        </button>
+    </div>
+
+</form>
+
+    </div>
+</main>
+
+
+<footer class="rodape modo-flex flex-column">
+  <div class="row container-fluid mt-5 mb-1">
+    <div class="col-md-4 modo-flex flex-column">
+      <div>
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo Streamis Net" width="200px">
+      </div>
+    </div>
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Navegação</h4>
+      <ul class="navegacao-rodape">
+        <li><a href="/">Início</a></li>
+        <li><a href="/busca_perfil/1">Perfis</a></li>
+        <li><a href="/busca_pjt/1">Projetos</a></li>
+        <li><a href="/contato">Contato</a></li>
+        <li><a href="/perfil">Meu perfil</a></li>
+      </ul>
+    </div>
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Contato</h4>
+      <p class="mb-1"><i class="bi bi-telephone-fill"></i> (18) 99621-2232</p>
+      <p><i class="bi bi-envelope-fill"></i> gamestack@gmail.com</p>
+    </div>
+  </div>
+  <div class="fim-rodape row container-fluid text-center">
+    <p class="mt-4">© 2025 GameStack – Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ projeto[1] }} – GameStack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo_individual_pjt.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo-geral.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo_com_fundo.svg') }}" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-xl fixed-top cor" data-bs-theme="dark">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+
+      <a class="navbar-brand" href="/">
+         <img src="{{ url_for('static', filename='/img/logo.svg') }}" class="img-fluid" alt="logo do portfólio">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+              aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="dropdown ms-3 d-lg-none">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {% if id_usuario %}
+                <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="rounded-circle">
+            {% else %}
+                <img src="{{ url_for('static', filename='img/perfil-cabecalho.svg') }}" alt="Foto de Perfil" class="img-fluid rounded-circle teste">
+            {% endif %}
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+          <li><a class="dropdown-item" href="/deslogar">Sair</a></li>
+        </ul>
+      </div>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item item_menu"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item item_menu"><a class="nav-link" href="/busca_perfil/1">Perfis</a></li>
+            <li class="nav-item item_menu"><a class="nav-link" href="/busca_pjt/1">Projetos</a></li>
+            <li class="nav-item item_menu"><a class="nav-link" href="/contato">Contato</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown ms-3 d-none d-lg-flex">
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="rounded-circle">
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+            <li><a class="dropdown-item" href="/deslogar">Sair</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<div class="banner mt-5 pt-4">
+  <img src="{{ url_for('projetos.imagem_projeto', id_projeto=projeto[0], numero=0) }}" alt="banner" class="w-100" height="500">
+</div>
+
+<main class="py-5">
+  <div class="container mt-4">
+    <div class="row gy-5">
+
+      <div class="col-12 col-lg-7">
+        <h1>{{ projeto[1] }}</h1>
+        <p class="descricao">{{ projeto[3] }}</p>
+        <p><strong>Status do Projeto:</strong> {{ projeto[2] }}</p>
+        <p><strong>Genero do projeto:</strong> {{ projeto[4] }}</p>
+        <p><strong>Tecnologias Utilizadas:</strong> {{ projeto[5] }}</p>
+
+        {% if projeto[6] %}
+          <h3>Oportunidades de Colaboração</h3>
+          <div class="colaboracoes">
+            {% for c in projeto[6].split(',') %}
+              <span class="tag-colab">{{ c.strip() }}</span>
+            {% endfor %}
+          </div>
+        {% else %}
+          <h3>Oportunidades de Colaboração</h3>
+          <p>Nenhuma colaboração informada.</p>
+        {% endif %}
+
+        {% if projeto[7] %}
+        <h3 class="mt-4">Link Externo</h3>
+        <a class="link-externo btn btn-primary" href="{{ projeto[7].strip() }}" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i> Acessar link</a>
+        {% endif %}
+      </div>
+
+      <div class="col-12 col-lg-5 projeto-imgs">
+        <h3>Imagens do Projeto</h3>
+
+        <div id="carouselProjeto" class="carousel slide mt-3">
+
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselProjeto" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselProjeto" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselProjeto" data-bs-slide-to="2"></button>
+          </div>
+
+          <div class="imagens-carrossel carousel-inner">
+
+            <div class="carousel-item active">
+              <img src="{{ url_for('projetos.imagem_projeto', id_projeto=projeto[0], numero=1) }}" class="d-block w-100 rounded-3 carrossel-pjt" width="500px" height="400px">
+            </div>
+
+            <div class="carousel-item">
+              <img src="{{ url_for('projetos.imagem_projeto', id_projeto=projeto[0], numero=2) }}" class="d-block w-100 rounded-3 carrossel-pjt" width="600px" height="400px">
+            </div>
+
+            <div class="carousel-item">
+              <img src="{{ url_for('projetos.imagem_projeto', id_projeto=projeto[0], numero=3) }}" class="d-block w-100 rounded-3 carrossel-pjt" width="600px" height="400px">
+            </div>
+
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselProjeto" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselProjeto" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+
+<footer class="rodape modo-flex flex-column">
+  <div class="row container-fluid mt-5 mb-1">
+    <div class="col-md-4 modo-flex flex-column">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" width="200">
+    </div>
+
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Navegação</h4>
+      <ul class="navegacao-rodape">
+        <li><a href="/">Início</a></li>
+        <li><a href="/busca_perfil/1">Perfis</a></li>
+        <li><a href="/busca_pjt/1">Projetos</a></li>
+        <li><a href="/contato">Contato</a></li>
+        <li><a href="/perfil">Meu perfil</a></li>
+      </ul>
+    </div>
+
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Contato</h4>
+      <p class="mb-1"><i class="bi bi-telephone-fill"></i> (18) 99621-2232</p>
+      <p><i class="bi bi-envelope-fill"></i> gamestack@gmail.com</p>
+    </div>
+  </div>
+
+  <div class="fim-rodape row container-fluid text-center">
+    <p class="mt-4">© 2025 GameStack – Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

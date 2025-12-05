@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar perfis - GameStack</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo_busca_perfil.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo-geral.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/logo_com_fundo.svg') }}" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-xl fixed-top cor" data-bs-theme="dark">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='/img/logo.svg') }}" class="img-fluid" alt="logo do portfólio">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="dropdown ms-3 d-lg-none">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="img-fluid rounded-circle">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="/login">Sair</a></li>
+                </ul>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                  <li class="nav-item item_menu"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="/busca_perfil/1">Perfis</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="/busca_pjt/1">Projetos</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="/contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="dropdown ms-3 d-none d-lg-flex">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="rounded-circle">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="/deslogar">Sair</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="abaixo_header">
+    <div class="row w-100 align-items-center justify-content-center">
+
+        <form method="get" action="{{ url_for('usuario.busca_perfil', pagina=1) }}" class="d-flex mb-3">
+            <input type="text" name="busca" class="form-control" placeholder="Buscar perfil...">
+            <button class="btn btn-primary mx-2 buscar-pesquisa-btn" type="submit">Buscar</button>
+        </form>
+
+        <div class="d-flex gap-2 mb-3">
+            <a href="{{ url_for('usuario.busca_perfil', pagina=pagina, busca=busca, ordenar='crescente') }}"
+               class="btn btn-light filtro-btn">A-Z</a>
+
+            <a href="{{ url_for('usuario.busca_perfil', pagina=pagina, busca=busca, ordenar='decrescente') }}"
+               class="btn btn-light filtro-btn">Z-A</a>
+
+            <a href="{{ url_for('usuario.busca_perfil', pagina=1) }}"
+               class="btn btn-secondary">Limpar filtros</a>
+        </div>
+
+        <div class="col-xl-12">
+            <div class="titulos_busca">
+                <h2>{{ titulo }}</h2>
+                <p>{{ subtitulo }}</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<main>
+    <div class="container my-5">
+        <div class="row g-4">
+
+            {% if perfis %}
+                {% for perfil in perfis %}
+                    <div class="col-12 col-sm-6 col-md-4 mb-3">
+                        <a href="{{ url_for('usuario.perfil_publico', id_usuario=perfil[0]) }}" class="text-decoration-none text-white">
+                            <div class="card h-100">
+
+                                <div class="card-header foto_perfil text-center p-3">
+                                    <img src="{{ url_for('usuario.imagem_usuario', id_usuario=perfil[0]) }}"
+                                         class="rounded-circle mb-5">
+                                </div>
+
+                                <div class="card-body text-center">
+                                    <h3>{{ perfil[1] }}</h3>
+                                    <div class="mt-2">
+                                        {% for tag in [perfil[3], perfil[4], perfil[5], perfil[6]] if tag %}
+                                            <span class="badge bg-secondary me-1">{{ tag }}</span>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-center mt-4">Nenhum perfil encontrado.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+
+           <li class="page-item {% if pagina == 1 %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('usuario.busca_perfil', pagina=pagina-1, busca=busca, ordenar=ordem) }}">&laquo;</a>
+           </li>
+
+            {% for p in range(1, total_paginas + 1) %}
+                <li class="page-item {% if p == pagina %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('usuario.busca_perfil', pagina=p, busca=busca, ordenar=ordem) }}">
+                        {{ p }}
+                    </a>
+                </li>
+            {% endfor %}
+
+            <li class="page-item {% if pagina == total_paginas %}disabled{% endif %}">
+                <a class="page-link" href="{{ url_for('usuario.busca_perfil', pagina=pagina+1, busca=busca, ordenar=ordem) }}">&raquo;</a>
+            </li>
+        </ul>
+    </nav>
+</main>
+
+<footer class="rodape modo-flex flex-column mt-5">
+    <div class="row container-fluid mt-5 mb-1 text-center text-md-start">
+
+        <div class="col-md-4 modo-flex flex-column mb-4 mb-md-0">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo Streamis Net" width="200px">
+        </div>
+
+        <div class="col-md-4 modo-flex flex-column mb-4 mb-md-0">
+            <h4 class="text-white">Navegação</h4>
+            <ul class="navegacao-rodape">
+                <li><a href="/">Início</a></li>
+                <li><a href="/busca_perfil/1">Perfis</a></li>
+                <li><a href="/busca_pjt/1">Projetos</a></li>
+                <li><a href="/contato">Contato</a></li>
+                <li><a href="/perfil">Meu perfil</a></li>
+            </ul>
+        </div>
+
+        <div class="col-md-4 modo-flex flex-column">
+            <h4 class="text-white">Contato</h4>
+            <p class="mb-1"><i class="bi bi-telephone-fill"></i> (18) 99621-2232</p>
+            <p><i class="bi bi-envelope-fill"></i> gamestack@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="fim-rodape row container-fluid text-center">
+        <p class="mt-4">© 2025 GameStack – Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

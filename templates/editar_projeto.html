@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo_editar_projeto.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='/css/estilo-geral.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='img/logo_com_fundo.svg') }}" type="image/png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-xl fixed-top cor" data-bs-theme="dark">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='/img/logo.svg') }}" class="img-fluid" alt="logo do portfólio">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="dropdown ms-3 d-lg-none">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="{{ url_for('static', filename='img/perfil-cabecalho.svg') }}" alt="Perfil" width="40" height="40">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="/login">Sair</a></li>
+                </ul>
+            </div>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                  <li class="nav-item item_menu"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="/busca_perfil/1">Perfis</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="/busca_pjt/1">Projetos</a></li>
+                    <li class="nav-item item_menu"><a class="nav-link" href="/contato">Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="dropdown ms-3 d-none d-lg-flex">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="{{ url_for('usuario.imagem_usuario', id_usuario=id_usuario) }}" alt="Foto de Perfil" class="rounded-circle">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/perfil">Meu Perfil</a></li>
+                    <li><a class="dropdown-item" href="/deslogar">Sair</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="mt-5 bg-light inicio">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold text-dark">Atualizar projeto</h2>
+        <hr>
+        <form action="{{ url_for('projetos.editar_projeto', id_projeto=projeto[0]) }}" method="post" enctype="multipart/form-data">
+            <div class="row g-4 mb-4">
+                <div class="col-12 col-md-6">
+                    <label for="capa" class="form-label fw-semibold">Capa do Projeto</label>
+                    <input type="file" class="form-control" id="capa" name="capa" accept="image/*">
+                    <small class="text-muted">Deixe em branco se não quiser alterar a capa atual.</small>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label for="status" class="form-label fw-semibold">Status</label>
+                    <select id="status" name="status" class="form-select" required>
+                        <option value="" disabled selected>Selecione</option>
+                        <option value="Em desenvolvimento" {% if projeto[2] == 'Em desenvolvimento' %}selected{% endif %}>Em desenvolvimento</option>
+                        <option value="Pronto" {% if projeto[2] == 'Pronto' %}selected{% endif %}>Pronto</option>
+                        <option value="Procurando colaboradores" {% if projeto[2] == 'Procurando colaboradores' %}selected{% endif %}>Procurando colaboradores</option>
+                        <option value="Paralisado" {% if projeto[2] == 'Paralisado' %}selected{% endif %}>Paralisado</option>
+
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="Nome" class="form-label fw-semibold">Nome</label>
+                <input type="text" class="form-control" name="Nome" id="Nome" value="{{ projeto[1] }}" placeholder="Nome do Projeto" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="Descricao" class="form-label fw-semibold">Descrição</label>
+                <textarea class="form-control" name="Descricao" id="Descricao" rows="3" placeholder="Descrição do Projeto">{{ projeto[3] }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="genero" class="form-label fw-semibold">Genero</label>
+                <input type="text" class="form-control" name="Genero" value="{{ projeto[4] }}" id="genero" placeholder="Genero do projeto" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="tecnologias" class="form-label fw-semibold">Tecnologias utilizadas</label>
+                <input type="text" class="form-control" name="tecnologias" id="tecnologias" value="{{ projeto[5] }}" placeholder="Tecnologias utilizadas" required>
+            </div>
+
+            <div class="mb-4">
+                <div class="label-group d-flex justify-content-between align-items-center">
+                    <label for="colaboradores" class="form-label fw-semibold mb-0">Procura de Colaboradores</label>
+                </div>
+                <input type="text" class="form-control" name="colaboradores" id="colaboradores" value="{{ projeto[6] }}" placeholder="Função">
+            </div>
+
+            <div class="mb-4">
+                <div class="label-group d-flex justify-content-between align-items-center">
+                    <label for="links" class="form-label fw-semibold mb-0">Link Externo</label>
+                </div>
+                <input type="url" class="form-control" name="links" id="links" value="{{ projeto[7] }}" placeholder="Link">
+            </div>
+
+            <div class="row g-4 mb-4">
+
+                <div class="col-12 col-md-4">
+                    <label for="img1" class="form-label fw-semibold">Imagem 1</label>
+                    <input type="file" class="form-control" name="img1" id="img1">
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label for="img2" class="form-label fw-semibold">Imagem 2</label>
+                    <input type="file" class="form-control" name="img2" id="img2">
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <label for="img3" class="form-label fw-semibold">Imagem 3</label>
+                    <input type="file" class="form-control" name="img3" id="img3">
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-5 py-2 rounded-4 btn-lg mb-5 mt-3 cor-botao">
+                    Atualizar
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer class="rodape modo-flex flex-column">
+  <div class="row container-fluid mt-5 mb-1">
+    <div class="col-md-4 modo-flex flex-column">
+      <div>
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Logo Streamis Net" width="200px">
+      </div>
+    </div>
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Navegação</h4>
+      <ul class="navegacao-rodape">
+        <li><a href="/">Início</a></li>
+        <li><a href="/busca_perfil/1">Perfis</a></li>
+        <li><a href="/busca_pjt/1">Projetos</a></li>
+        <li><a href="/contato">Contato</a></li>
+        <li><a href="/perfil">Meu perfil</a></li>
+      </ul>
+    </div>
+    <div class="col-md-4 modo-flex flex-column">
+      <h4 class="text-white">Contato</h4>
+      <p class="mb-1"><i class="bi bi-telephone-fill"></i> (18) 99621-2232</p>
+      <p><i class="bi bi-envelope-fill"></i> gamestack@gmail.com</p>
+    </div>
+  </div>
+  <div class="fim-rodape row container-fluid text-center">
+    <p class="mt-4">© 2025 GameStack – Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>
